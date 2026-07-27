@@ -1,5 +1,6 @@
 'use client'
 
+import type { Variants } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -106,7 +107,7 @@ export function OnboardingFlow() {
           break
         }
         case 'file': {
-          if (!str('logoName')) e.logo = t.errors.required
+          if (!str('imagen')) e.logo = t.errors.required
           break
         }
         case 'group': {
@@ -124,11 +125,11 @@ export function OnboardingFlow() {
   const celebrate = useCallback(() => {
     const end = Date.now() + 1000
     const colors = ['#2f6fd6', '#f47b1f', '#ffffff']
-    ;(function frame() {
-      confetti({ particleCount: 4, angle: 60, spread: 60, origin: { x: 0 }, colors })
-      confetti({ particleCount: 4, angle: 120, spread: 60, origin: { x: 1 }, colors })
-      if (Date.now() < end) requestAnimationFrame(frame)
-    })()
+      ; (function frame() {
+        confetti({ particleCount: 4, angle: 60, spread: 60, origin: { x: 0 }, colors })
+        confetti({ particleCount: 4, angle: 120, spread: 60, origin: { x: 1 }, colors })
+        if (Date.now() < end) requestAnimationFrame(frame)
+      })()
     confetti({ particleCount: 140, spread: 90, origin: { y: 0.6 }, colors })
   }, [])
 
@@ -257,9 +258,9 @@ export function OnboardingFlow() {
             <FileUpload
               buttonLabel={copy.button!}
               hint={copy.hint}
-              fileName={str('logoName')}
-              onFile={(name) => setStr('logoName', name)}
-              onClear={() => setStr('logoName', '')}
+              fileName={str('imagen')}
+              onFile={(name) => setStr('imagen', name)}
+              onClear={() => setStr('imagen', '')}
               error={!!errors.logo}
               errorMessage={errors.logo}
             />
@@ -410,24 +411,39 @@ export function OnboardingFlow() {
   )
 }
 
-const stepVariants = {
-  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 40 : -40, filter: 'blur(4px)' }),
-  center: { opacity: 1, x: 0, filter: 'blur(0px)' },
-  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -40 : 40, filter: 'blur(4px)' }),
+const stepVariants: Variants = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir > 0 ? 40 : -40,
+    filter: 'blur(4px)',
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    filter: 'blur(0px)',
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir > 0 ? -40 : 40,
+    filter: 'blur(4px)',
+  }),
 }
 
-const revealContainer = {
+const revealContainer: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } },
 }
 
-const revealItem = {
+const revealItem: Variants = {
   hidden: { opacity: 0, y: 14, filter: 'blur(3px)' },
   show: {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      duration: 0.5,
+      ease: 'easeOut'
+    },
   },
 }
 

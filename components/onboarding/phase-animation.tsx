@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+
 import { Box, Dna, Megaphone, Puzzle, Radar, Timer } from 'lucide-react'
 import type { Anim } from '@/lib/i18n'
 
@@ -12,15 +13,32 @@ const icons: Record<Anim, typeof Radar> = {
   timer: Timer,
   box: Box,
 }
-
 const spin = {
-  radar: { rotate: [0, 360], transition: { duration: 6, repeat: Infinity, ease: 'linear' } },
-  dna: { rotateY: [0, 360], transition: { duration: 4, repeat: Infinity, ease: 'linear' } },
-  puzzle: { rotate: [0, 8, -8, 0], transition: { duration: 3, repeat: Infinity, ease: 'easeInOut' } },
-  megaphone: { rotate: [0, -6, 6, 0], transition: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' } },
-  timer: { scale: [1, 1.08, 1], transition: { duration: 1.4, repeat: Infinity, ease: 'easeInOut' } },
-  box: { y: [0, -4, 0], transition: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' } },
-} as const
+  radar: {
+    rotate: [0, 360],
+    transition: { duration: 6, repeat: Infinity, ease: 'linear' },
+  },
+  dna: {
+    rotateY: [0, 360],
+    transition: { duration: 4, repeat: Infinity, ease: 'linear' },
+  },
+  puzzle: {
+    rotate: [0, 8, -8, 0],
+    transition: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
+  },
+  megaphone: {
+    rotate: [0, -6, 6, 0],
+    transition: { duration: 2.4, repeat: Infinity, ease: 'easeInOut' },
+  },
+  timer: {
+    scale: [1, 1.08, 1],
+    transition: { duration: 1.4, repeat: Infinity, ease: 'easeInOut' },
+  },
+  box: {
+    y: [0, -4, 0],
+    transition: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' },
+  },
+}
 
 export function PhaseAnimation({ anim }: { anim: Anim }) {
   const Icon = icons[anim]
@@ -37,7 +55,10 @@ export function PhaseAnimation({ anim }: { anim: Anim }) {
         animate={{ scale: [1, 1.35], opacity: [0.5, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
       />
-      <motion.span animate={spin[anim]} style={{ display: 'inline-flex' }}>
+      <motion.span
+        animate={spin[anim] as any}
+        style={{ display: 'inline-flex' }}
+      >
         <Icon className="size-7" strokeWidth={2} />
       </motion.span>
     </motion.div>
