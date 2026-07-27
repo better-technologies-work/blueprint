@@ -75,6 +75,8 @@ export function TextField({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.stopPropagation()}
+        onKeyUp={(e) => e.stopPropagation()}
         aria-invalid={error || undefined}
         className={cn(
           'w-full rounded-2xl border border-border bg-secondary/40 px-5 py-3.5 text-base text-foreground shadow-sm transition-all duration-200 outline-none placeholder:text-muted-foreground/60',
@@ -349,6 +351,8 @@ function OtherRow({
                 value={value}
                 placeholder={placeholder}
                 onChange={(e) => onChange(e.target.value)}
+                onKeyDown={(e) => e.stopPropagation()}
+                onKeyUp={(e) => e.stopPropagation()}
                 className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-brand/60 focus:ring-4 focus:ring-brand/15"
               />
             </div>
@@ -519,6 +523,8 @@ function GoldenRow({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.stopPropagation()}
+        onKeyUp={(e) => e.stopPropagation()}
         className="w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-brand/60 focus:ring-4 focus:ring-brand/15"
       />
     </div>
